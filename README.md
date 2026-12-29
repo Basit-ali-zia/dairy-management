@@ -1,46 +1,91 @@
-# My Diary
+# 📔 My Diary
 
 A private, multi-user journaling app with a warm paper-diary interface.
 
-## Run locally
+## ✨ Features
+
+**Writing**
+- Ordered text and media blocks in every entry
+- Mood and tags
+- Debounced autosave
+
+**Organizing**
+- Categories and search
+- Paginated archive
+- Calendar activity heatmap
+
+**Privacy and security**
+- Per-user entries and file storage
+- Passwords hashed with Argon2/bcrypt, recovery answers hashed too
+- Media type and size validation
+
+**Extras**
+- Dark mode
+- JSON export and import
+
+## 🚀 Getting Started
+
+You need Python 3 installed. Run all commands from the project root.
+
+### 1. Install dependencies
 
 ```bash
 python3 -m venv venv
-source venv/bin/activate
+source venv/bin/activate        # Windows: venv\Scripts\activate
 pip install -r backend/requirements.txt
+```
+
+On Windows, use `python` instead of `python3`.
+
+### 2. Start the backend
+
+```bash
 uvicorn backend.main:app --reload --host 127.0.0.1 --port 8000
 ```
 
-In another terminal, serve the frontend:
+### 3. Start the frontend
+
+Open a second terminal:
 
 ```bash
 python3 -m http.server 5173 --directory frontend
 ```
 
-Open http://localhost:5173. API docs are at http://localhost:8000/docs.
+### 4. Open the app
 
-## Database and migrations
+| Service  | URL                        |
+|----------|----------------------------|
+| App      | http://localhost:5173      |
+| API docs | http://localhost:8000/docs |
 
-SQLite is used by default at `backend/diary.db`. Set `DATABASE_URL` to a PostgreSQL URL for deployment. The SQLAlchemy metadata is in `backend/database.py`; Alembic is configured in `backend/alembic.ini`.
+## 🗄️ Database
+
+SQLite is used by default (`backend/diary.db`). Tables are created automatically on startup.
+
+For deployment, set `DATABASE_URL` to a PostgreSQL URL:
+
+```bash
+export DATABASE_URL="postgresql://user:password@localhost:5432/diary"
+```
+
+### Migrations
+
+The SQLAlchemy metadata lives in `backend/database.py`, and Alembic is configured in `backend/alembic.ini`.
 
 ```bash
 cd backend
-alembic revision --autogenerate -m "initial schema"
+alembic revision --autogenerate -m "describe your change"
 alembic upgrade head
 ```
 
-For a clean dev database, delete `backend/diary.db`; the app creates tables on startup.
+### Reset the development database
 
-## Tests
+Delete `backend/diary.db` and restart the backend.
+
+> **Warning:** this permanently deletes all entries in that database.
+
+## 🧪 Tests
 
 ```bash
 pytest -q
 ```
-
-## Features
-
-- Account registration/login with Argon2/bcrypt hashes and hashed recovery answers
-- Per-user entries, ordered text/media blocks, mood and tags
-- Categories, paginated archive, search, calendar activity heatmap
-- Debounced autosave, dark-mode toggle, JSON export/import
-- Media type/size validation and per-user file storage
